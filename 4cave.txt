@@ -1,0 +1,485 @@
+// AutoBot
+
+//set #x1 741 + random (234)
+//set #y1 222 + random (83)
+//right #x1 #y1
+//wait 1s
+set $a getwindow (0)
+set $b workwindow
+
+//-----------  pontos de coletas em volta do personagem --------------//
+
+set #pontox1 692
+set #pontoy1 275
+
+set #pontox2 715
+set #pontoy2 284
+
+set #pontox3 753
+set #pontoy3 276
+
+set #pontox4 751
+set #pontoy4 312
+
+set #pontox5 753
+set #pontoy5 343
+
+set #pontox6 726
+set #pontoy6 339
+
+set #pontox7 690
+set #pontoy7 341
+
+set #pontox8 694
+set #pontoy8 312
+
+//autocave
+    //---------------------------------------//
+set #respmob 0 // caso apareca outro mob cancela a acao e termina de matar pra continuar 0 pra ativar e 1 pra desativar
+
+set #ab 0        // 0 ativa espera proximo ponto 1 desativa
+
+set #esc 0   // 0 ativa esc 1 desativa
+
+set #bwait 0      // 0 ativa espera ate matar o ultimo da box 1 desativa
+
+set #box 1       // 0 ativa coleta, quem tem pet deixa em 1
+
+set #ss 5000       // tempo de espera entre proximo ponto
+
+set #sb 410  // delay entre click do coleta
+
+    //---------------------------------------//
+
+
+ //coordenas do mapa
+set #x1 6
+set #y1 1
+set #x2 889
+set #y2 258
+//--------------//
+
+//coordenadas do battle
+set #xb1 0
+set #yb1 22
+set #xb2 234
+set #yb2 262
+//-----//
+
+//checar o proc cave la em baixo e o proc coleta
+
+if 1 = 1   // altere pra 1 = 0 pra desativar o auto cave total
+
+while $a = $b
+
+set $a getwindow(0)
+
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto1.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto1
+           call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto1
+                    end_if
+end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto2.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto2
+           call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto2
+                    end_if
+    end_if
+        end_if
+
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto3.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+:ponto3
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto3
+                    end_if
+    end_if
+        end_if
+
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto4.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto4
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto4
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto5.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto5
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto5
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto6.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto6
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto6
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto7.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto7
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto7
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto8.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto8
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto8
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto9.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto9
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto9
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto10.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto10
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto10
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto11.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto11
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto11
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto12.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto12
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto12
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto13.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto13
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto13
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto14.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto14
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto14
+                    end_if
+    end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto15.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto15
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto15
+                    end_if
+end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto16.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto16
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto16
+                    end_if
+end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto17.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto17
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto17
+                    end_if
+end_if
+        end_if
+set #a findimage (#x1 #y1 #x2 #y2 (\Imgens\ponto18.bmp) %crds1 2 80)
+        if #a > 0
+            left %crds1 [1 1] %crds1 [1 2]
+
+:ponto18
+            call cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+if #respmob < 1
+    set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                    if #battle > 0
+                         send esc
+                         goto ponto18
+                    end_if
+restart_script [all]
+end_if
+        end_if
+end_while
+end_if
+
+proc cave #ab #esc #bwait #box #ss #xb1 #yb1 #xb2 #yb2 #sb #xb1 #yb1 #xb2 #yb2 #pontox1 #pontox2 #pontox3 #pontox4 #pontox5 #pontox6 #pontox7 #pontox8 #pontoy1 #pontoy2 #pontoy3 #pontoy4 #pontoy5 #pontoy6 #pontoy7 #pontoy8
+
+
+set #apontox1 #pontox1
+set #apontoy1 #pontoy1
+
+set #apontox2 #pontox2
+set #apontoy2 #pontoy2
+
+set #apontox3 #pontox3
+set #apontoy3 #pontoy3
+
+set #apontox4 #pontox4
+set #apontoy4 #pontoy4
+
+set #apontox5 #pontox5
+set #apontoy5 #pontoy5
+
+set #apontox6 #pontox6
+set #apontoy6 #pontoy6
+
+set #apontox7 #pontox7
+set #apontoy7 #pontoy7
+
+set #apontox8 #pontox8
+set #apontoy8 #pontoy8
+
+set #axb1 #xb1
+set #ayb1 #yb1
+set #axb2 #xb2
+set #ayb2 #yb2
+set #asb #sb
+set #axb1 #xb1
+set #ayb1 #yb1
+set #axb2 #xb2
+set #ayb2 #yb2
+
+                if #ab < 1     // espera entre pontos
+                    wait #ss
+                end_if
+
+                if #esc < 1     // esc pra tirar target do mob e targar o primeiro
+                    send esc
+                end_if
+
+                if #bwait < 1 // esper a ate o ultimo mob morrer
+                     set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+
+                    while #battle > 0
+                         set  #battle findcolor (#xb1 #yb1 #xb2 #yb2 1 1 (0) %arr 2 -1)
+                        wait 1
+                    end_while
+                end_if
+
+                if #box < 1     // ativa a coleta de itens
+                    call coleta_box #asb #axb1 #ayb1 #axb2 #ayb2 #apontox1 #apontox2 #apontox3 #apontox4 #apontox5 #apontox6 #apontox7 #apontox8 #apontoy1 #apontoy2 #apontoy3 #apontoy4 #apontoy5 #apontoy6 #apontoy7 #apontoy8
+                end_if
+end_proc
+                             // funcao de coleta
+proc coleta_box #asb #axb1 #ayb1 #axb2 #ayb2 #apontox1 #apontox2 #apontox3 #apontox4 #apontox5 #apontox6 #apontox7 #apontox8 #apontoy1 #apontoy2 #apontoy3 #apontoy4 #apontoy5 #apontoy6 #apontoy7 #apontoy8
+set #xlife1  160
+
+set #ylife1  371
+set #xlife2  205
+set #ylife2  371
+set #cor1 163 // cor da barra de vida
+
+set #espera1 findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+    while_not #espera1 > 0
+      set #espera1 findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+      wait 1
+      end_while
+            pause_script 0
+            pause_script 3
+            pause_script 2
+            pause_script 5
+            pause_script 6
+
+             sendex ~{}
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+
+        wait #asb
+        right #apontox1 #apontoy1
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox2 #apontoy2
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox3 #apontoy3
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox4 #apontoy4
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox5 #apontoy5
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox6 #apontoy6
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox7 #apontoy7
+
+    end_if
+ set  #battle findcolor (#axb1 #ayb1 #axb2 #ayb2 1 1 (0) %arr 2 -1)
+    if_not #battle > 0
+        wait #asb
+        right #apontox8 #apontoy8
+    end_if
+    sendex
+    start_script 0
+    start_script 2
+    start_script 3
+    start_script 5
+    start_script 6
+end_proc

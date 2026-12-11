@@ -1,0 +1,140 @@
+//vida, atack
+set $a getwindow (0)
+set $b workwindow
+
+set #x1 181 // x do canto superior esquerdo
+set #y1 453 // y d canto superiro esquedo
+set #x2 204 // x do canto inferior direito
+set #y2 675 A// y do canto inferior direito
+
+//-------------------------------a//
+
+                    // x1 e x2 podem ser iguais, o msm vale pra y1 e y2, , mas de preferencia colocar o x1 e y1 do começo da barra
+                   //colcoar as coordenadas do meio da barra da vida onde quer que aconteca o healing
+
+set #xlife1  160
+
+set #ylife1  371
+set #xlife2  205
+set #ylife2  371
+
+set #cor1 163 // cor da barra de vida
+set #life 0 // 0 ativa o magic life, 1 desativa
+
+
+
+//-------------------------------//
+
+set $hkvida "{F3}" // hk da vida, de preferencia magia
+
+set $hk1 "{F6}" // hk 1 segundos
+
+set $hk2 "{F5}" // hk 2s
+
+set $hk3 "{F6}" // 3s
+
+set $hk4 "{F5}" // 4s
+
+set $hk5 "{F6}" // 5s
+
+set $hk6 "{F5}" // 6s
+
+while $a = $b
+set $a getwindow(0)
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c6 2 -1)
+                    if #battle > 0
+                        send $hk1
+                        wait 1000
+                    end_if
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c5 2 -1)
+                    if #battle > 0
+                        send $hk2
+                        wait 1000
+                    end_if
+
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c4 2 -1)
+                    if #battle > 0
+                        send $hk3
+                        wait 1000
+                    end_if
+
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c3 2 -1)
+                    if #battle > 0
+                        send $hk4
+                        wait 1000
+                    end_if
+
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c2 2 -1)
+                    if #battle > 0
+                        send $hk5
+                        wait 1000
+                    end_if
+
+
+if #life < 1
+set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %arr 2 -1 7)
+ while_not #b > 0
+     send $hkvida       //vida
+     wait 1000
+     set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %ar 2 -1 7)
+     end_while
+ end_if
+
+        set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %c1 2 -1)
+                    if #battle > 0
+                        send $hk6
+                        wait 1000
+                    end_if
+
+
+
+end_while

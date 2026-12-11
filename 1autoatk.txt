@@ -1,0 +1,20 @@
+//auto atk
+
+
+
+set #x1 1236 // x do canto superior esquerdo
+set #y1 31 // y d canto superiro esquedo
+set #x2 1330 // x do canto inferior direito
+set #y2 336 // y do canto inferior direito
+set #coratk 1052748  // cor do mob sendo atacado
+
+
+
+    set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %arr 2 -1)
+          if #battle > 0
+                        set #red findcolor (#x1 #y1 #x2 #y2 1 1 (#coratk) %arr 2 1 7)
+                            if_not #red > 0
+                                send space
+                                wait 200 // caso o ping for maior que 300 aumentar pra 350 ou de 100 em 100
+                            end_if
+                   end_if

@@ -1,0 +1,73 @@
+set $a getwindow (0)
+set $b workwindow
+//coordenadas de onde fica os icones dos bufs
+
+set #x1 913
+set #y1 60
+set #x2 1159
+set #y2 112
+ //-----------------------------------//
+
+set $hkdef "{F11}"   // hotkey flask de defesa fisica    (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)  os Fs dentro do "{}" apenas numeros fora
+set $hkls 1         // hotkey flask de life steal        (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)  os Fs dentro do "{}" apenas numeros fora
+set $hkluck "{F10}"   // hotkey de luck ampoule apenas ampoule    (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)  os Fs dentro do "{}" apenas numeros fora
+set $hkmr "{F12}"     // hotkey de flask de mr             (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)  os Fs dentro do "{}" apenas numeros fora
+
+
+
+if 1 = 0 // 0 para desativar 1 para ativar
+
+
+while $a = $b
+
+
+set $a getwindow(0)
+
+        set #c 0
+        set #b findimage(#x1 #y1 #x2 #y2 (imgens\def.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        send $hkdef
+        wait 1s
+        end_if
+        set #c 0
+
+        set #c 0
+        set #b findimage(#x1 #y1 #x2 #y2 (imgens\ls.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        //send $hkls
+        //wait 1s
+        end_if
+        set #c 0
+
+        set #c 0
+        set #b findimage(#x1 #y1 #x2 #y2 (imgens\luck.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        //send $hkluck
+        //wait 1s
+        end_if
+        set #c 0
+
+        set #c 0
+        set #b findimage(#x1 #y1 #x2 #y2 (imgens\mr.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        send $hkmr
+        wait 1s
+        end_if
+        set #c 0
+
+
+
+end_while
+end_if

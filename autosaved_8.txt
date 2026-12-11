@@ -1,0 +1,13 @@
+set #x2 555        // 1151
+set #y2 354        // 542
+set #xb2 918
+set #yb2 473
+
+set #a2 #xb2 - #x2
+set #b2 #yb2 - #y2
+set #coox2 #x2 + random (#a2)
+set #cooy2 #y2 + random (#b2)
+
+//move #coox2 #cooy2
+right #coox2 #cooy2
+wait 300 + random (3000)

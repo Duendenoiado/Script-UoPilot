@@ -1,0 +1,45 @@
+//mana pot, life pot
+
+                    // x1 e x2 podem ser iguais, o msm vale pra y1 e y2, mas de preferencia colocar o x1 e y1 do começo da barra
+                   //colcoar as coordenadas do meio da barra de mana onde quer que aconteca o healing
+set #xmana1 83    ////
+
+set #ymana1  393
+set #xmana2  200
+set #ymana2  393
+set #cormana 10813440 // cor da barra de mana
+set $hkmana "{F2}" // alterar a hotkey da mana
+
+set #xlife1  160  ////
+
+set #ylife1  370
+set #xlife2  207
+set #ylife2  370
+set #cor1 160  // cor da barra sem vida
+set $hkvida "{F1}" // hk da life pot
+
+set $a getwindow (0)
+set $b workwindow
+
+
+set #life 0 // 0 ativa o life pot, 1 desativa
+
+while $a = $b
+    set $a getwindow(0)
+
+    if #life < 1
+        set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %cv2 2 -1 7)
+
+            while_not #b > 0
+
+            send $hkvida       //vida
+            wait 1000
+              set #b findcolor (#xlife1 #ylife1 #xlife2 #ylife2 1 1 (#cor1) %cv1 2 -1 7)
+     end_while
+end_if
+set #b findcolor (#xmana1 #ymana1 #xmana2 #ymana2 1 1 (#cormana) %cm 2 -1 7)
+if_not #b > 0
+send $hkmana
+wait 1000
+end_if
+end_while

@@ -1,0 +1,38 @@
+//pesca
+
+set #x1 371        // 645
+set #y1 138        // 533
+set #xa1 600
+set #ya1 500
+
+
+
+set #a #xa1 - #x1
+set #b #ya1 - #y1
+set #coox #x1 + random (#a)
+set #cooy #y1 + random (#b)
+
+set #x2 819        // 1151
+set #y2 138        // 542
+set #xb2 1100
+set #yb2 500
+
+set #a2 #xb2 - #x2
+set #b2 #yb2 - #y2
+set #coox2 #x2 + random (#a2)
+set #cooy2 #y2 + random (#b2)
+
+
+
+
+
+//move #coox #cooy
+right #coox #cooy
+wait 5000 + random (25000)
+
+//move #coox2 #cooy2
+right #coox2 #cooy2
+wait 5000 + random (25000)
+
+
+

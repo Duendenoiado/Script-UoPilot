@@ -1,0 +1,65 @@
+set $a getwindow (0)
+set $b workwindow
+
+set #x1 181 // x do canto superior esquerdo
+set #y1 453 // y d canto superiro esquedo
+set #x2 204 // x do canto inferior direito
+set #y2 675 // y do canto inferior direito
+//coordenadas de onde fica os icones dos bufs
+set #xb1 913
+set #yb1 60
+set #xb2 1159
+set #yb2 112
+//--------------//
+
+
+// apenas para paladin 1 coca eu faço pra tua classe
+
+
+set $sacredAgility "{F7}" //speed de pala    (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)
+set $fortification "{F8}" //defesa de pala   (caso sua hotkey seja os numeros de 1 a 0 tirar "{}" e deicar apenas o numero)  os f dentro do "{}" apenas numeros fora
+
+
+
+
+if 1 = 1 // 0 para desativar 1 para ativar
+while $a = $b
+
+
+set $a getwindow(0)
+    set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %arr 2 -1)
+           if_not #battle > 0
+        set #c 0
+        set #b findimage(#xb1 #yb1 #xb2 #yb2 (imgens\bdef2.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        set #b findimage(#xb1 #yb1 #xb2 #yb2 (imgens\bdef1.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        send $fortification
+        wait 1s
+        end_if
+                end_if
+    set  #battle findcolor (#x1 #y1 #x2 #y2 1 1 (0) %arr 2 -1)
+           if_not #battle > 0
+        set #c 0
+        set #b findimage(#xb1 #yb1 #xb2 #yb2 (imgens\speed1.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        set #b findimage(#xb1 #yb1 #xb2 #yb2 (imgens\speed2.bmp) 2)
+            if #b > 0
+                set #c 1
+            end_if
+        if #c < 1
+        send $sacredAgility
+        wait 1s
+        end_if
+        set #c 0
+        end_if
+
+end_while
+end_if
